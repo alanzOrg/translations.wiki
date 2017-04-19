@@ -1,6 +1,3 @@
-Sharing Data in a Laravel/Vue Application
-
-
 WRITTEN BY
 Jesse Schutt 	
 POSTED ON
