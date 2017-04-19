@@ -9,7 +9,7 @@ When I first began kicking the tires on Vue, I was quickly frustrated by my lack
 
 Getting Laravel and Vue to talk to each other has always been confusing for me. However, once I began thinking of applications in terms of "layers" it became much more clear.
 
-##The Source of Truth
+## The Source of Truth
 
 In most applications, the database is considered the "source of truth" upon which other parts of the application are built. Because of this, it's helpful to have a few strategies for pulling data out of and pushing data back into the database.
 
@@ -19,21 +19,21 @@ However, things become more complicated when Vue needs to be aware of that same 
 
 This tripped me up for some time, but I've landed on a few strategies that have worked well in my applications.
 
-##Thinking in Terms of "Layers"
+## Thinking in Terms of "Layers"
 
 First, it has been helpful to think of my application as "layers" or separate sections of code each with varying responsibilities. I like to think of Laravel as the intermediary between the persistent data in the database, and the Vue components comprising the front-end of the app.
 
 Though the boundaries between Laravel and Vue may appear unclear at the outset, the only way one can know about the other's data is if it is explicitly passed. Blade templates implicitly know a lot about the application, but Vue operates on a different layer, so it only knows what we tell it. Fortunately, there are a number of ways to provide Vue with the data it needs.
 
-##Data Transfer Strategies
+## Data Transfer Strategies
 
-###Using a Global Window Object
+### Using a Global Window Object
 
 ![Layers Settings Window](https://s3.amazonaws.com/zaengle//blog/layers-settings-window.jpg?mtime=20170322213846)
 
 Occasionally I've pushed a JSON object into a script tag in my Blade templates and imported them into my Vue components. This is especially helpful for global data, like acquiring Laravel's CSRF token, or application-wide variables.
 
-###Using Vue Props
+### Using Vue Props
 
 Another option might look something like this: Laravel receives a request, retrieves information from the database, transforms it accordingly, returns a Blade template and passes the data as "props" into the Vue component.
 
@@ -41,7 +41,7 @@ Another option might look something like this: Laravel receives a request, retri
 
 This is a fairly linear approach and is most useful when Vue is primarily responsible for displaying information derived from the database. In other words, the Vue "layer" is receiving data from the Laravel "layer" and showing it to the user.
 
-###Using Ajax / Axios / Vue-Resource
+### Using Ajax / Axios / Vue-Resource
 
 ![Layers Vue Resource](https://s3.amazonaws.com/zaengle//blog/layers-vue-resource.jpg?mtime=20170322213924)
 
@@ -51,7 +51,7 @@ When Vue makes changes to the data or creates new data, it sends it back to the 
 
 One way or the other isn’t necessarily better; I choose depending on where I think the application is headed. If there is the possibility the application will need significant amounts of frontend JavaScript, then I will likely make the components retrieve their own data. But, if the app looks like it will remain fairly static then I will stick with simple Vue components and pass in data via props.
 
-##Single Page Applications
+## Single Page Applications
 
 The separation of "layers" is even more pronounced when building single page applications (SPA). If you are comfortable with building traditional Laravel applications with Blade and full page reloads, branching into SPAs requires a change of mindset. No longer do you have the luxury of retrieving fresh data on every page load. Now you must retrieve data at certain points, store it in the SPA, and push it back to Laravel.
 
@@ -63,6 +63,6 @@ The primary data comes from the database and is used to construct the initial st
 
 This "store" is used for temporary data, and should be considered transient because once the SPA is closed, the data in a store disappears! This is why pushing data back to Laravel for persistent storage is necessary.
 
-##Conclusion
+## Conclusion
 
 Treating Laravel and Vue as uniquely separate "layers" of an application and understanding how to explicitly pass data between them allows us to harness the strengths of each tool.
