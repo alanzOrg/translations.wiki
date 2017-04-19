@@ -5,6 +5,19 @@ March 23rd, 2017
 VIA
 https://zaengle.com/blog/layers-of-a-laravel-vue-application
 
+我第一次尝试使用Vue的时候，由于缺乏对 Laravel 与 Vue 之间怎么样传输数据的理解而感到沮丧。对于已经习惯于用 Laravel 的方式检索和存储数据的我来说，根本不知道怎么样让 Vue 能获取到 Laravel 的数据！
+
+一直困扰着我的是怎么样让 Laravel 和 Vue 能够互相沟通。然而，直到当我开始用“层”的概念来思考应用的时候，这一切开始变得更加明朗了。
+
+## 真理之源
+
+在大多数应用中，数据库被认为是“真理之源”而被建立在应用的其他部件之上。因此，在往数据库写入或者读取数据的时候使用一些策略是有益处的。
+
+Laravel 的 Eloquent 就是一个能够和许多不同类型数据库交互的无缝解决方案，例如 MySQL, Postgres, SQLite等。通过它能够简单的从数据库读取数据，组装成指定的数据结构，然后传递到 Blade 模板，最终呈现到浏览器中。
+
+
+
+
 When I first began kicking the tires on Vue, I was quickly frustrated by my lack of understanding of how data is transferred between Laravel and Vue. I was comfortable with the way Laravel retrieved and stored data, but I couldn't figure out how to make Vue aware of Laravel's data!
 
 Getting Laravel and Vue to talk to each other has always been confusing for me. However, once I began thinking of applications in terms of "layers" it became much more clear.
